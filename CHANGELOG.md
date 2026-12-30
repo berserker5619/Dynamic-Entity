@@ -8,7 +8,7 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [Unreleased]
+## [3.4.0]
 \n### Added
 - New `duration` field type: an amount plus a unit dropdown (3 days, 5 hours). The value is stored as `{ value, unit }`. The units are the field's `options`, written like a dropdown's (`{ en: "Sprints", $key: "sprint" }`, a plain string, or `{ value, label }`), so labels can be localised and any unit can be offered. The stored `unit` is the option's `$key`, or else its text. With no options the field offers minutes, hours, days and weeks, named through `Intl`. The builder's options editor configures it. Covered by the catalog, `validateConfig` (a `defaultValue` must use an offered unit), history, import (text such as `3 days`, `2 sprints`) and display formatting, and shipped as `DurationFieldComponent` in `provideBuiltInFieldTypes()`. `validators.min`/`max` do not apply to a duration.
 
