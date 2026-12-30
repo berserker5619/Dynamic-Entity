@@ -40,6 +40,7 @@ const ALL_BUILTIN_FIELD_TYPES = [
   'rating',
   'color',
   'tags',
+  'duration',
 ];
 
 describe('FieldRegistryService', () => {

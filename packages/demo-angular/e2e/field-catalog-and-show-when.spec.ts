@@ -25,7 +25,7 @@ test.describe('Field catalogue parity and conditional visibility', () => {
       '[data-testid^="palette-"]:not([data-testid="palette-search"]):not([data-testid="palette-search-clear"]):not([data-testid="palette-no-match"])',
     );
     await expect(offered).toHaveCount(FIELD_TYPE_CATALOG.length + 1);
-    expect(FIELD_TYPE_CATALOG.length).toBe(27);
+    expect(FIELD_TYPE_CATALOG.length).toBe(28);
   });
 
   test('adds Month & Year, Image, File, and Entity Reference fields to builder canvas and live preview', async ({ page }) => {

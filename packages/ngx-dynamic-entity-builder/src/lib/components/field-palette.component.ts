@@ -37,6 +37,7 @@ const GROUP_OF: Readonly<Record<string, PaletteGroup>> = {
   'entity-ref': 'choice',
   rating: 'choice',
   tags: 'choice',
+  duration: 'basic',
 
   date: 'datetime',
   datetime: 'datetime',

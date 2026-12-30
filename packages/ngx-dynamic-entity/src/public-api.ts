@@ -79,6 +79,7 @@ export * from './lib/field-types/slider-field.component';
 export * from './lib/field-types/rating-field.component';
 export * from './lib/field-types/color-field.component';
 export * from './lib/field-types/tags-field.component';
+export * from './lib/field-types/duration-field.component';
 
 // Value helpers — a dropdown value is now a language-keyed object, so a consumer rendering
 // record values needs these. Re-exported so they don't have to depend on core directly.

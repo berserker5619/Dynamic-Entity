@@ -140,6 +140,18 @@ export {
 } from './field-values';
 export type { SliderBounds } from './field-values';
 
+// Duration: an amount and a unit chosen from the field's options
+export {
+  DEFAULT_DURATION_UNITS,
+  durationUnitOptions,
+  durationUnitText,
+  formatDuration,
+  normalizeDuration,
+  parseDurationText,
+  resolveDurationUnit,
+} from './duration';
+export type { DurationUnitOption, DurationValue } from './duration';
+
 // ─── Rules ──────────────────────────────────────────────────────────────────
 export { evaluateCondition, evaluateFormRules, filterRulesForTab } from './rules-engine';
 export type { EvaluateFormRulesOptions } from './rules-engine';

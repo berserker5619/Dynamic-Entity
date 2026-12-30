@@ -150,6 +150,8 @@ function formatHint(field: NestedFieldConfig): string | undefined {
     case 'slider':
     case 'rating':
       return 'a number';
+    case 'duration':
+      return 'a number and a unit, e.g. 3 days';
     case 'color':
       return '#RRGGBB';
     case 'url':
@@ -161,7 +163,8 @@ function formatHint(field: NestedFieldConfig): string | undefined {
 
 /** Option text a cell may hold, for the help row and for `coerceCell`'s error messages. */
 function enumValuesFor(field: NestedFieldConfig, lang: string): string[] | undefined {
-  if (!getFieldTypeMeta(field.type)?.hasOptions) return undefined;
+  // A duration's options are units, not whole cell values: 3 days is not an option.
+  if (field.type === 'duration' || !getFieldTypeMeta(field.type)?.hasOptions) return undefined;
   if (!Array.isArray(field.options) || field.options.length === 0) return undefined;
   const values = field.options.map(option => resolveOptionLabel(option, lang)).filter(Boolean);
   return values.length ? values : undefined;

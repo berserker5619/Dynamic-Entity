@@ -16,7 +16,7 @@ describe('FIELD_TYPE_CATALOG', () => {
   const ALL_TYPES: RichFieldType[] = [
     'text', 'textarea', 'markdown', 'number', 'currency', 'email', 'password', 'date', 'datetime',
     'time', 'monthYear', 'dropdown', 'radio', 'checkbox', 'boolean', 'multiSelect', 'entity-ref',
-    'group', 'array', 'image', 'file', 'url', 'phone', 'slider', 'rating', 'color', 'tags',
+    'group', 'array', 'image', 'file', 'url', 'phone', 'slider', 'rating', 'color', 'tags', 'duration',
   ];
 
   it('declares an entry for every RichFieldType', () => {
@@ -39,7 +39,7 @@ describe('FIELD_TYPE_CATALOG', () => {
 
   it('marks exactly the option-bearing types', () => {
     const withOptions = FIELD_TYPE_CATALOG.filter(m => m.hasOptions).map(m => m.type).sort();
-    expect(withOptions).toEqual(['dropdown', 'multiSelect', 'radio']);
+    expect(withOptions).toEqual(['dropdown', 'duration', 'multiSelect', 'radio']);
   });
 
   it('marks exactly the entity-ref type', () => {

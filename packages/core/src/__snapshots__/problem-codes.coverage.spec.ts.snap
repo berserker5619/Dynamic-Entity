@@ -24,7 +24,7 @@ exports[`formatConfigProblems prints every case as it always has 1`] = `
 # a field with no type
   [error] tabs[0].fields[0].type: A field type is required.
 # a type not in the catalog
-  [error] tabs[0].fields[0].type: Unknown field type "signature". It will not render. Known types: array, boolean, checkbox, color, currency, date, datetime, dropdown, email, entity-ref, file, group, image, markdown, monthYear, multiSelect, number, password, phone, radio, rating, slider, tags, text, textarea, time, url.
+  [error] tabs[0].fields[0].type: Unknown field type "signature". It will not render. Known types: array, boolean, checkbox, color, currency, date, datetime, dropdown, duration, email, entity-ref, file, group, image, markdown, monthYear, multiSelect, number, password, phone, radio, rating, slider, tags, text, textarea, time, url.
 # a field with no label
   [warning] tabs[0].fields[0].label: No label; the field will render without one.
 # a group with no children

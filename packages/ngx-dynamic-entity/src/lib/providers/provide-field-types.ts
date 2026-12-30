@@ -28,13 +28,14 @@ import { SliderFieldComponent } from '../field-types/slider-field.component';
 import { RatingFieldComponent } from '../field-types/rating-field.component';
 import { ColorFieldComponent } from '../field-types/color-field.component';
 import { TagsFieldComponent } from '../field-types/tags-field.component';
+import { DurationFieldComponent } from '../field-types/duration-field.component';
 
 /**
  * Field-type registration — the tree-shaking seam.
  *
  * `FieldRegistryService` imports no components. Whatever you register here is what gets
  * bundled, so an app that only uses text/number/dropdown pays for three components and
- * their imports, not twenty-seven.
+ * their imports, not twenty-eight.
  *
  * ```ts
  * // Everything (convenient; bundles all built-ins):
@@ -77,6 +78,7 @@ export function builtInFieldTypes(): Record<string, Type<any>> {
     rating: RatingFieldComponent,
     color: ColorFieldComponent,
     tags: TagsFieldComponent,
+    duration: DurationFieldComponent,
   };
 }
 
@@ -87,7 +89,7 @@ export function provideFieldTypes(types: Record<string, Type<any>>): Environment
   ]);
 }
 
-/** Register all 27 built-in field type keys. Convenience for apps that use most of them. */
+/** Register all 28 built-in field type keys. Convenience for apps that use most of them. */
 export function provideBuiltInFieldTypes(): EnvironmentProviders {
   return provideFieldTypes(builtInFieldTypes());
 }

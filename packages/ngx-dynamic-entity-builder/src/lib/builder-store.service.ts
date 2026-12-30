@@ -1598,7 +1598,7 @@ export class BuilderStore {
             fieldId: field.id,
           });
         }
-      } else if (meta?.hasOptions && (!field.options || field.options.length === 0)) {
+      } else if (meta?.hasOptions && field.type !== 'duration' && (!field.options || field.options.length === 0)) {
         problems.push({
           level: 'warning',
           message: `Field "${field.id}" is a ${field.type} but has no options.`,

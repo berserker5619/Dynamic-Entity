@@ -84,7 +84,8 @@ export type RichFieldType =
   | 'slider'
   | 'rating'
   | 'color'
-  | 'tags';
+  | 'tags'
+  | 'duration';
 
 /** Angular-style validator config for a field. */
 export interface FieldValidators {

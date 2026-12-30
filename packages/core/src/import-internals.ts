@@ -49,6 +49,7 @@ import {
   ratingScale,
   sliderBounds,
 } from './field-values';
+import { durationUnitOptions, normalizeDuration, parseDurationText, resolveDurationUnit } from './duration';
 import type {
   DropdownOption,
   EntityFormConfig,
@@ -441,6 +442,16 @@ function coerceTypedCell(field: NestedFieldConfig, raw: unknown): CoerceOutcome 
     return checkScale(field, raw, String(raw));
   }
 
+  if (field.type === 'duration' && typeof raw === 'object') {
+    const duration = normalizeDuration(raw);
+    if (!duration) return { error: 'Cell is not a duration' };
+    const unit = resolveDurationUnit(duration.unit, durationUnitOptions(field));
+    if (!unit) {
+      return { error: `"${duration.unit}" is not a unit this field offers: ${durationUnitOptions(field).map(u => u.key).join(', ')}` };
+    }
+    return { value: { value: duration.value, unit: unit.key } };
+  }
+
   if (typeof raw === 'boolean' && (field.type === 'boolean' || field.type === 'checkbox')) {
     return { value: raw };
   }
@@ -493,6 +504,14 @@ export function coerceCell(
     case 'color': {
       const hex = normalizeHexColor(text);
       return hex ? { value: hex } : { error: `"${text}" is not a colour (#RRGGBB)` };
+    }
+
+    case 'duration': {
+      const parsed = parseDurationText(text, durationUnitOptions(field));
+      if (!parsed) {
+        return { error: `"${text}" is not an amount and a unit this field offers (${durationUnitOptions(field).map(u => u.key).join(', ')})` };
+      }
+      return { value: parsed };
     }
 
     case 'tags': {

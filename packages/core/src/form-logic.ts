@@ -15,6 +15,7 @@ import type {
   RawDropdownOption,
   RichFieldType,
 } from './form-model.types';
+import { formatDuration } from './duration';
 import { normalizeTags } from './field-values';
 
 const EMPTY = '—';
@@ -503,6 +504,9 @@ export function formatDisplayValue(
       const tags = normalizeTags(raw);
       return tags.length ? tags.join(', ') : EMPTY;
     }
+
+    case 'duration':
+      return formatDuration(raw, { options }, lang) || EMPTY;
 
     default:
       return typeof raw === 'object' ? resolveLabel(raw as LocalizedText, lang) : String(raw);

@@ -142,6 +142,8 @@ function fieldSchema(field: NestedFieldConfig, masked: boolean, lang: string): S
     case 'file':
     case 'image':
       return { ...base, type: 'object', 'x-atomic': true, 'x-key': 'url', 'x-label': '{name}' };
+    case 'duration':
+      return { ...base, type: 'object', 'x-atomic': true, 'x-label': '{value} {unit}' };
     case 'date':
       return { ...base, type: 'string', format: 'date' };
     case 'datetime':

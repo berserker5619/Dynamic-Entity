@@ -78,7 +78,8 @@
         "slider",
         "rating",
         "color",
-        "tags"
+        "tags",
+        "duration"
       ]
     },
     "validators": {

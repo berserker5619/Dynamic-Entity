@@ -10,6 +10,7 @@
  */
 
 import { FIELD_TYPE_CATALOG } from './field-catalog';
+import { durationUnitOptions, normalizeDuration, resolveDurationUnit } from './duration';
 import { normalizeHexColor } from './field-values';
 import {
   ROOT_SCOPE,
@@ -291,6 +292,18 @@ export function validateConfig(
     }
     if (field.type === 'color' && normalizeHexColor(value) !== value) {
       add('error', 'CONFIG_DEFAULT_TYPE_MISMATCH', `${path}.defaultValue`, `A "color" field's default must be a lowercase #rrggbb colour.`);
+    }
+    if (field.type === 'duration') {
+      const duration = normalizeDuration(value);
+      const units = durationUnitOptions(field);
+      if (!duration || !resolveDurationUnit(duration.unit, units)) {
+        add(
+          'error',
+          'CONFIG_DEFAULT_TYPE_MISMATCH',
+          `${path}.defaultValue`,
+          `A "duration" field's default must be { value: number, unit } with a unit the field offers (${units.map(u => u.key).join(', ')}).`,
+        );
+      }
     }
     if (field.type === 'tags' && (!Array.isArray(value) || value.some(item => typeof item !== 'string'))) {
       add('error', 'CONFIG_DEFAULT_TYPE_MISMATCH', `${path}.defaultValue`, `A "tags" field's default must be an array of strings.`);

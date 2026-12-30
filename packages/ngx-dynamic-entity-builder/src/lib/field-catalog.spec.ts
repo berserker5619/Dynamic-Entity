@@ -30,6 +30,7 @@ describe('field-catalog', () => {
       'radio',
       'multiSelect',
       'rating',
+      'duration',
       'tags',
       'entity-ref',
       'group',

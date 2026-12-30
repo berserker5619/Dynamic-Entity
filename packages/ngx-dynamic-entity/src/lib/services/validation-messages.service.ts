@@ -80,6 +80,7 @@ const ORDER_BY_FIELD_TYPE: Readonly<Record<string, { order: readonly MessageOrde
   number: { order: ['required', 'min', 'max'], fallback: 'invalidNumber' },
   slider: { order: ['required', 'min', 'max'], fallback: 'invalid' },
   rating: { order: ['required', 'min', 'max'], fallback: 'invalid' },
+  duration: { order: ['required', 'pattern'], fallback: 'invalid' },
   tags: {
     order: ['required', ['minlength', 'minItems'], ['maxlength', 'maxItems'], 'pattern'],
     fallback: 'invalid',

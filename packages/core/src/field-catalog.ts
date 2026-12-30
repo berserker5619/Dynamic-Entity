@@ -297,6 +297,20 @@ export const FIELD_TYPE_CATALOG: FieldTypeMeta[] = [
     supportsPlaceholder: false,
   },
   {
+    type: 'duration',
+    label: 'Duration',
+    icon: 'timer',
+    description: 'Length of time: a number and a unit, such as 3 days or 5 hours',
+    idPrefix: 'duration',
+    // The options are the units on offer. None means minutes, hours, days and weeks.
+    hasOptions: true,
+    isEntityRef: false,
+    flagValidators: ['required'],
+    paramValidators: [],
+    supportsDefaultValue: false,
+    supportsPlaceholder: false,
+  },
+  {
     type: 'tags',
     label: 'Tags',
     icon: 'sell',

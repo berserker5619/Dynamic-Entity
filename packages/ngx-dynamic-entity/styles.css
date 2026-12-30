@@ -534,6 +534,7 @@ textarea.ngx-field__input:focus {
 /* ─── Composite controls ──────────────────────────────────────────────────── */
 
 .ngx-field__currency-wrap,
+.ngx-field__duration-wrap,
 .ngx-field__password-wrap,
 .ngx-field__month-year-wrap,
 .ngx-field__file-wrap {
@@ -1351,4 +1352,14 @@ textarea.ngx-field__input:focus {
   border: 1px solid var(--ngx-color-border);
   border-radius: var(--ngx-radius-sm);
   background: var(--ngx-color-surface);
+}
+
+/* Duration: amount beside its unit */
+.ngx-field__duration-wrap .ngx-field__input--duration {
+  flex: 1 1 6rem;
+  min-width: 0;
+}
+.ngx-field__duration-wrap .ngx-field__select--duration {
+  flex: 0 1 auto;
+  width: auto;
 }

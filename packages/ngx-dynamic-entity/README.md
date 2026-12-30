@@ -30,7 +30,7 @@ No Angular Material required. This package has no dependency on Material or the 
 - **Field help text** — `hint` puts an info icon beside a label, wired to the control with `aria-describedby`.
 - **Entity references, lookup lists & cascades** — consumer-registered loaders, named master lists resolved by name, parent→child dropdown filtering, and `autoPatch` record copying.
 - **Record migration** — register `migrations` and a record saved under an older `config.version` is upgraded as it enters the form.
-- **27 field types** — each a standalone component, registered explicitly so unused types are never bundled.
+- **28 field types** — each a standalone component, registered explicitly so unused types are never bundled.
 - **Layout** — `layout="auto"` sizes fields by type instead of giving each the full width; `colSpan` sizes one field on a 12-column grid.
 - **Fully translatable** — config text is `LocalizedText`; the library's own buttons and empty states resolve through `uiText`.
 - **Configurable masking and dates** — `MASKED_PLACEHOLDER` replaces the `XXXXXXXXX` literal; `setDateFormatters` in `@dynamic-entity/core` replaces the browser-locale date punctuation.
