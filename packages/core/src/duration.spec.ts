@@ -7,6 +7,9 @@ import {
   resolveDurationUnit,
 } from './duration';
 import { formatDisplayValue } from './form-logic';
+import { entitySchema } from './history-records';
+import { deriveImportColumns } from './import-derive';
+import { coerceCell } from './import-internals';
 import { validateConfig } from './validate-config';
 
 const sprintOptions = [
@@ -94,5 +97,47 @@ describe('duration config checks', () => {
   it('rejects a default whose unit is not offered', () => {
     const problems = validateConfig(config({ options: sprintOptions, defaultValue: { value: 2, unit: 'days' } }));
     expect(problems.some(p => p.code === 'CONFIG_DEFAULT_TYPE_MISMATCH')).toBe(true);
+  });
+});
+
+describe('duration import and history', () => {
+  const field = { id: 'leadTime', type: 'duration', label: { en: 'Lead time' }, options: sprintOptions } as never;
+  const opts = { lang: 'en', decimal: '.', dateOrder: 'dmy' } as never;
+
+  it('coerces text and object duration cells, and rejects invalid or unoffered units', () => {
+    expect(coerceCell(field, '2 sprints', opts)).toEqual({ value: { value: 2, unit: 'sprint' } });
+    expect(coerceCell(field, '3 days', opts)).toEqual({
+      error: '"3 days" is not an amount and a unit this field offers (sprint, quarter)',
+    });
+    expect(coerceCell(field, { value: 4, unit: 'Quarters' }, opts)).toEqual({ value: { value: 4, unit: 'quarter' } });
+    expect(coerceCell(field, { value: -1, unit: 'sprint' }, opts)).toEqual({ error: 'Cell is not a duration' });
+    expect(coerceCell(field, { value: 2, unit: 'days' }, opts)).toEqual({
+      error: '"days" is not a unit this field offers: sprint, quarter',
+    });
+  });
+
+  it('derives an import column with a duration format hint and no whole-cell enumValues', () => {
+    const config = {
+      entity: 'e',
+      defaultLanguage: 'en',
+      tabs: [{ id: 'main', label: { en: 'Main' }, flatData: true, fields: [field] }],
+    } as never;
+    const [col] = deriveImportColumns(config).columns;
+    expect(col.format).toBe('a number and a unit, e.g. 3 days');
+    expect(col.enumValues).toBeUndefined();
+  });
+
+  it('emits an atomic history schema for duration fields', () => {
+    const config = {
+      entity: 'e',
+      defaultLanguage: 'en',
+      tabs: [{ id: 'main', label: { en: 'Main' }, flatData: true, fields: [field] }],
+    } as never;
+    const schema = entitySchema(config);
+    expect((schema.properties as Record<string, unknown>)?.['leadTime']).toMatchObject({
+      type: 'object',
+      'x-atomic': true,
+      'x-label': '{value} {unit}',
+    });
   });
 });
